@@ -1,0 +1,7 @@
+bin/
+01-arquitetura/ferramentas/
+*.o
+__pycache__/
+relatorio/*.aux
+relatorio/*.log
+relatorio/*.toc
