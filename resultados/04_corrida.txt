@@ -1,0 +1,19 @@
+=== Condicao de corrida: sábado 12 dez 2026 13:14:18 -03 | CPUs: 2 ===
+modo=sem_sync  threads=4 esperado=4000000 obtido=2179748 perdidos=1820252 (45.51%) tempo=77.4 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2314013 perdidos=1685987 (42.15%) tempo=75.8 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2287595 perdidos=1712405 (42.81%) tempo=76.0 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2246549 perdidos=1753451 (43.84%) tempo=76.7 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2277917 perdidos=1722083 (43.05%) tempo=75.6 ms
+
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1141.1 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1156.1 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1354.1 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1156.1 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1136.4 ms
+
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2198.7 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2197.1 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2191.4 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2183.7 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2427.7 ms
+
