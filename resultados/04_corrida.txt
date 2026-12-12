@@ -1,19 +1,19 @@
-=== Condicao de corrida: sábado 12 dez 2026 13:14:18 -03 | CPUs: 2 ===
-modo=sem_sync  threads=4 esperado=4000000 obtido=2179748 perdidos=1820252 (45.51%) tempo=77.4 ms
-modo=sem_sync  threads=4 esperado=4000000 obtido=2314013 perdidos=1685987 (42.15%) tempo=75.8 ms
-modo=sem_sync  threads=4 esperado=4000000 obtido=2287595 perdidos=1712405 (42.81%) tempo=76.0 ms
-modo=sem_sync  threads=4 esperado=4000000 obtido=2246549 perdidos=1753451 (43.84%) tempo=76.7 ms
-modo=sem_sync  threads=4 esperado=4000000 obtido=2277917 perdidos=1722083 (43.05%) tempo=75.6 ms
+=== Condicao de corrida: sábado 12 dez 2026 13:17:43 -03 | CPUs: 2 ===
+modo=sem_sync  threads=4 esperado=4000000 obtido=2157609 perdidos=1842391 (46.06%) tempo=77.5 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2161644 perdidos=1838356 (45.96%) tempo=77.7 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2169856 perdidos=1830144 (45.75%) tempo=76.4 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2194217 perdidos=1805783 (45.14%) tempo=77.8 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2139159 perdidos=1860841 (46.52%) tempo=77.5 ms
 
-modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1141.1 ms
-modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1156.1 ms
-modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1354.1 ms
-modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1156.1 ms
-modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1136.4 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1055.6 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1229.3 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1152.2 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1151.3 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1149.9 ms
 
-modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2198.7 ms
-modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2197.1 ms
-modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2191.4 ms
-modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2183.7 ms
-modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2427.7 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2153.2 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2157.5 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1241.8 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=827.5 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=728.6 ms
 
