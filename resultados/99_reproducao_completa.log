@@ -1,0 +1,590 @@
+mkdir -p bin
+gcc -Wall -Wextra -O0 -g -pthread -o bin/threads_demo 02-processos/threads_demo.c
+gcc -Wall -Wextra -O0 -g -pthread -o bin/carga_memoria 03-memoria-arquivos/carga_memoria.c
+gcc -Wall -Wextra -O0 -g -pthread -o bin/contador 04-concorrencia/contador.c
+gcc -Wall -Wextra -O0 -g -pthread -o bin/deadlock 04-concorrencia/deadlock.c
+
+##### 1. Assembly RISC-V (RARS) #####
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0 34  1.77M  34 623.0k   0      0 357.7k      0   00:05   00:01   00:04 618.6k 82  1.77M  82  1.46M   0      0 548.4k      0   00:03   00:02   00:01 749.2k100  1.77M 100  1.77M   0      0 503.1k      0   00:03   00:03         749.2k100  1.77M 100  1.77M   0      0 503.1k      0   00:03   00:03         749.2k100  1.77M 100  1.77M   0      0 503.0k      0   00:03   00:03         749.2k
+=== Ambiente ===
+domingo 13 dez 2026 07:19:24 -03
+x86_64
+openjdk version "25.0.5.1" 2026-11-17
+RARS 1.6 sha256: 780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24
+
+=== Execucao (saida do programa, registradores e memoria) ===
+150
+
+Program terminated by calling exit
+
+42
+t0	0x10010014
+t1	0x00000000
+t2	0x00000096
+t3	0x00000032
+t4	0x10010000
+t5	0x0000001e
+t6	0x10010014
+a0	0x0000000a
+Mem[0x10010000]	0x0000000a	0x00000014	0x0000001e	0x00000028	
+Mem[0x10010010]	0x00000032	0x00000096	0x00000000	
+
+=== Codigo de maquina (.text) ===
+0fc10297
+00028293
+00500313
+00000393
+0002ae03
+01c383b3
+00428293
+fff30313
+fe0318e3
+0fc10e97
+fdce8e93
+008eaf03
+0fc10f97
+fe4f8f93
+007fa023
+00700533
+00100893
+00000073
+00a00513
+00b00893
+00000073
+00a00893
+00000073
+
+##### 2a. Processos e Threads #####
+=== Data: domingo 13 dez 2026 07:19:33 -03 | Kernel: 7.0.0-48-generic | CPUs: 2 ===
+
+=== Top 10 processos do sistema por CPU ===
+    PID    PPID USER     STAT %CPU %MEM NLWP COMMAND
+   6659    6654 victor   R+    225  0.4    1 ps
+   6660    6654 victor   S+   50.0  0.7    1 head
+   6650    6562 victor   S+   11.4  0.4    1 bash
+   6655    6650 victor   S+   10.0  0.7    1 tee
+   6654    6650 victor   S+    5.0  0.2    1 bash
+   6562    1221 victor   S+    0.2  0.4    1 bash
+   6563    1221 victor   S+    0.1  0.7    1 tee
+   5872       1 root     Ssl   0.1  4.5    4 fwupd
+   6403       2 root     I     0.0  0.0    1 kworker/0:0-events
+   6332       2 root     I     0.0  0.0    1 kworker/1:0-events
+
+=== Iniciando threads_demo (3 threads CPU + 1 dormindo) ===
+[main] PID=6661 PPID=6650
+[thread CPU 0] TID=6664
+[thread CPU 1] TID=6665
+[thread CPU 2] TID=6666
+[thread sleep] TID=6667
+
+=== Processo 6661: threads (ps -L) ===
+    PID     TID STAT %CPU     TIME PSR COMMAND
+   6661    6661 Sl+   0.0 00:00:00   0 threads_demo
+   6661    6664 Rl+  65.1 00:00:02   0 threads_demo
+   6661    6665 Rl+  68.7 00:00:02   1 threads_demo
+   6661    6666 Rl+  67.5 00:00:02   1 threads_demo
+   6661    6667 Sl+   0.0 00:00:00   0 threads_demo
+
+=== /proc/6661/status (campos principais) ===
+Name:	threads_demo
+State:	S (sleeping)
+Pid:	6661
+PPid:	6650
+VmRSS:	    2112 kB
+Threads:	5
+voluntary_ctxt_switches:	1
+nonvoluntary_ctxt_switches:	4
+
+=== Threads em /proc/6661/task ===
+TID 6661     estado: S (sleeping)
+TID 6664     estado: R (running)
+TID 6665     estado: R (running)
+TID 6666     estado: R (running)
+TID 6667     estado: S (sleeping)
+
+=== top -H (uma amostra, por thread) ===
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   6664 victor    20   0   35556   2112   1976 R  75,0   0,2   0:02.73 threads+
+   6665 victor    20   0   35556   2112   1976 R  58,3   0,2   0:02.90 threads+
+   6666 victor    20   0   35556   2112   1976 R  41,7   0,2   0:02.78 threads+
+   6661 victor    20   0   35556   2112   1976 S   0,0   0,2   0:00.00 threads+
+   6667 victor    20   0   35556   2112   1976 S   0,0   0,2   0:00.00 threads+
+[main] fim
+Log salvo em ../resultados/02_processos.txt
+
+##### 2b. Escalonamento (FCFS, SJF, RR q=3) #####
+
+=== FCFS ===
+|       P1       |   P2   |        P3        |    P4    | P5 |
+0                8       12                 21         26   28
+Proc   Cheg   Dur  Term  Retorno  Espera
+P1        0     8     8        8       0
+P2        1     4    12       11       7
+P3        2     9    21       19      10
+P4        3     5    26       23      18
+P5        4     2    28       24      22
+Espera media = 11.40 | Retorno medio = 17.00
+
+=== SJF nao preemptivo ===
+|       P1       | P5 |   P2   |    P4    |        P3        |
+0                8   10       14         19                 28
+Proc   Cheg   Dur  Term  Retorno  Espera
+P1        0     8     8        8       0
+P2        1     4    14       13       9
+P3        2     9    28       26      17
+P4        3     5    19       16      11
+P5        4     2    10        6       4
+Espera media = 8.20 | Retorno medio = 13.80
+
+=== Round Robin (q=3) ===
+|  P1  |  P2  |  P3  |  P4  |  P1  | P5 | P2 |  P3  | P4 | P1 |  P3  |
+0      3      6      9     12     15   17   18     21   23   25     28
+Proc   Cheg   Dur  Term  Retorno  Espera
+P1        0     8    25       25      17
+P2        1     4    18       17      13
+P3        2     9    28       26      17
+P4        3     5    23       20      15
+P5        4     2    17       13      11
+Espera media = 14.60 | Retorno medio = 20.20
+
+=== Comparacao ===
+FCFS                     espera media  11.40 | retorno medio  17.00
+SJF nao preemptivo       espera media   8.20 | retorno medio  13.80
+Round Robin (q=3)        espera media  14.60 | retorno medio  20.20
+Diagrama salvo em resultados/02_gantt.png
+Round Robin (q=1)        espera media  13.00 | retorno medio  18.60
+Round Robin (q=2)        espera media  13.00 | retorno medio  18.60
+Round Robin (q=3)        espera media  14.60 | retorno medio  20.20
+Round Robin (q=4)        espera media  13.00 | retorno medio  18.60
+Round Robin (q=5)        espera media  12.60 | retorno medio  18.20
+Round Robin (q=9)        espera media  11.40 | retorno medio  17.00
+
+##### 3a. Memoria: carga de 400MB (cabe na RAM) #####
+=== Memoria: domingo 13 dez 2026 07:20:40 -03 | PAGESIZE=4096 bytes | carga=400 MB ===
+=== SWAP configurada ===
+NAME      TYPE SIZE USED PRIO
+/swap.img file   2G  12K   -1
+vm.swappiness=60
+
+--- ANTES (07:20:40) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         368          97           4         651         586
+Swap:           2047           0        2047
+
+MemTotal:         977844 kB
+MemFree:           99920 kB
+MemAvailable:     600096 kB
+Cached:           608728 kB
+SwapTotal:       2097148 kB
+SwapFree:        2097136 kB
+PageTables:         4376 kB
+CommitLimit:     2586068 kB
+Committed_AS:     530276 kB
+VmallocTotal:   13743895347199 kB
+
+      2388937 K paged in
+      1368948 K paged out
+        35525 pages swapped in
+       136998 pages swapped out
+
+PID=6729 | tamanho da pagina=4096 bytes | alvo=400 MB
+[inicio] page faults: menores=115 maiores=0 | RSS max=1 MB
+alocados 100 MB
+alocados 200 MB
+alocados 300 MB
+alocados 400 MB
+[apos alocar] page faults: menores=102516 maiores=0 | RSS max=401 MB
+mantendo memoria por 10 s...
+--- DURANTE (07:20:50) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         732          60           4         313         222
+Swap:           2047          11        2036
+
+MemTotal:         977844 kB
+MemFree:           61400 kB
+MemAvailable:     227388 kB
+Cached:           285972 kB
+SwapTotal:       2097148 kB
+SwapFree:        2085160 kB
+PageTables:         5356 kB
+CommitLimit:     2586068 kB
+Committed_AS:     942680 kB
+VmallocTotal:   13743895347199 kB
+
+      2392201 K paged in
+      1380592 K paged out
+        35525 pages swapped in
+       139887 pages swapped out
+
+--- Mapa de memoria do processo de carga (pmap) ---
+00007fff65893000     132      12      12 rw---   [ stack ]
+ffffffffff600000       4       0       0 --x--   [ anon ]
+---------------- ------- ------- ------- 
+total kB          412388  411676  409700
+[apos liberar] page faults: menores=102516 maiores=0 | RSS max=401 MB
+--- DEPOIS (07:21:02) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         342         452           4         311         612
+Swap:           2047          11        2036
+
+MemTotal:         977844 kB
+MemFree:          463624 kB
+MemAvailable:     627604 kB
+Cached:           283932 kB
+SwapTotal:       2097148 kB
+SwapFree:        2085160 kB
+PageTables:         4476 kB
+CommitLimit:     2586068 kB
+Committed_AS:     530992 kB
+VmallocTotal:   13743895347199 kB
+
+      2392269 K paged in
+      1380628 K paged out
+        35525 pages swapped in
+       139887 pages swapped out
+
+Grafico salvo em ../resultados/03_memoria.png
+Logs em ../resultados/03_*
+
+##### 3b. Memoria: carga de 900MB (usa swap) #####
+=== Memoria: domingo 13 dez 2026 07:21:12 -03 | PAGESIZE=4096 bytes | carga=900 MB ===
+=== SWAP configurada ===
+NAME      TYPE SIZE  USED PRIO
+/swap.img file   2G 11,7M   -1
+vm.swappiness=60
+
+--- ANTES (07:21:12) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         371         393           4         341         582
+Swap:           2047          11        2036
+
+MemTotal:         977844 kB
+MemFree:          402652 kB
+MemAvailable:     596972 kB
+Cached:           314148 kB
+SwapTotal:       2097148 kB
+SwapFree:        2085160 kB
+PageTables:         4360 kB
+CommitLimit:     2586068 kB
+Committed_AS:     530276 kB
+VmallocTotal:   13743895347199 kB
+
+      2422465 K paged in
+      1380840 K paged out
+        35525 pages swapped in
+       139887 pages swapped out
+
+PID=6798 | tamanho da pagina=4096 bytes | alvo=900 MB
+[inicio] page faults: menores=117 maiores=0 | RSS max=1 MB
+alocados 100 MB
+alocados 200 MB
+alocados 300 MB
+alocados 400 MB
+alocados 500 MB
+alocados 600 MB
+alocados 700 MB
+alocados 800 MB
+alocados 900 MB
+[apos alocar] page faults: menores=230518 maiores=11 | RSS max=603 MB
+mantendo memoria por 10 s...
+--- DURANTE (07:21:26) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         855          79           4         171          99
+Swap:           2047         388        1659
+
+MemTotal:         977844 kB
+MemFree:           81420 kB
+MemAvailable:     102060 kB
+Cached:           140952 kB
+SwapTotal:       2097148 kB
+SwapFree:        1698836 kB
+PageTables:         6360 kB
+CommitLimit:     2586068 kB
+Committed_AS:    1454700 kB
+VmallocTotal:   13743895347199 kB
+
+      2452437 K paged in
+      1765308 K paged out
+        35571 pages swapped in
+       235963 pages swapped out
+
+--- Mapa de memoria do processo de carga (pmap) ---
+00007ffdf1a8d000     132      12      12 rw---   [ stack ]
+ffffffffff600000       4       0       0 --x--   [ anon ]
+---------------- ------- ------- ------- 
+total kB          924408  600080  598080
+[apos liberar] page faults: menores=230518 maiores=15 | RSS max=603 MB
+--- DEPOIS (07:21:37) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         283         651           4         171         671
+Swap:           2047          71        1976
+
+MemTotal:         977844 kB
+MemFree:          666700 kB
+MemAvailable:     687432 kB
+Cached:           141020 kB
+SwapTotal:       2097148 kB
+SwapFree:        2023792 kB
+PageTables:         4480 kB
+CommitLimit:     2586068 kB
+Committed_AS:     530992 kB
+VmallocTotal:   13743895347199 kB
+
+      2452793 K paged in
+      1765344 K paged out
+        35654 pages swapped in
+       235963 pages swapped out
+
+Grafico salvo em ../resultados/03_memoria.png
+Logs em ../resultados/03_*
+
+##### 3c. Memoria: 1200MB sem swap (OOM killer) #####
+=== Teste OOM (sem swap): domingo 13 dez 2026 07:21:49 -03 ===
+               total        used        free      shared  buff/cache   available
+Mem:             954         335         532           4         239         619
+Swap:              0           0           0
+PID=6868 | tamanho da pagina=4096 bytes | alvo=1200 MB
+[inicio] page faults: menores=91 maiores=0 | RSS max=1 MB
+alocados 100 MB
+alocados 200 MB
+alocados 300 MB
+alocados 400 MB
+alocados 500 MB
+alocados 600 MB
+executar_tudo.sh: line 47:  6868 Killed                     ./bin/carga_memoria 1200 100 5
+codigo de saida: 137
+[68464.684315] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-1.scope,task=carga_memoria,pid=6868,uid=1000
+[68464.685478] Out of memory: Killed process 6868 (carga_memoria) total-vm:719596kB, anon-rss:712976kB, file-rss:1960kB, shmem-rss:0kB, UID:1000 pgtables:1452kB oom_score_adj:0
+
+##### 3d. Permissoes #####
+=== Permissoes: domingo 13 dez 2026 07:22:03 -03 ===
+umask atual: 0022
+uid=1001(a_lab) gid=1002(a_lab) groups=1002(a_lab),1001(projeto_lab)
+uid=1002(b_lab) gid=1003(b_lab) groups=1003(b_lab),1001(projeto_lab)
+uid=1003(c_lab) gid=1004(c_lab) groups=1004(c_lab)
+
+/tmp/lab_permissoes:
+total 0
+drwxrwx--- 2 a_lab projeto_lab 80 Dec 13 07:22 equipe
+drwx------ 2 a_lab projeto_lab 60 Dec 13 07:22 privado
+drwxr-xr-x 2 a_lab projeto_lab 60 Dec 13 07:22 publico
+
+/tmp/lab_permissoes/equipe:
+total 8
+-rw-rw---- 1 a_lab projeto_lab 20 Dec 13 07:22 relatorio.txt
+-rwxr-x--- 1 a_lab projeto_lab 50 Dec 13 07:22 run.sh
+
+/tmp/lab_permissoes/privado:
+total 4
+-rw------- 1 a_lab projeto_lab 15 Dec 13 07:22 senha.txt
+
+/tmp/lab_permissoes/publico:
+total 4
+-rw-r--r-- 1 a_lab projeto_lab 17 Dec 13 07:22 read.txt
+
+-rw-rw---- 660 a_lab:projeto_lab /tmp/lab_permissoes/equipe/relatorio.txt
+-rwxr-x--- 750 a_lab:projeto_lab /tmp/lab_permissoes/equipe/run.sh
+-rw------- 600 a_lab:projeto_lab /tmp/lab_permissoes/privado/senha.txt
+-rw-r--r-- 644 a_lab:projeto_lab /tmp/lab_permissoes/publico/read.txt
+drwxrwx--- 770 a_lab:projeto_lab /tmp/lab_permissoes/equipe
+drwx------ 700 a_lab:projeto_lab /tmp/lab_permissoes/privado
+drwxr-xr-x 755 a_lab:projeto_lab /tmp/lab_permissoes/publico
+
+USUARIO    TESTE                                        RESULTADO 
+Usuario A - OWNER
+a_lab      ler privado/senha.txt                        PERMITIDO  (esperado PERMITIDO) OK
+a_lab      escrever privado/senha.txt                   PERMITIDO  (esperado PERMITIDO) OK
+a_lab      criar arquivo em privado/                    PERMITIDO  (esperado PERMITIDO) OK
+a_lab      ler equipe/relatorio.txt                     PERMITIDO  (esperado PERMITIDO) OK
+a_lab      escrever equipe/relatorio.txt                PERMITIDO  (esperado PERMITIDO) OK
+a_lab      criar arquivo em equipe/                     PERMITIDO  (esperado PERMITIDO) OK
+a_lab      executar equipe/run.sh                       PERMITIDO  (esperado PERMITIDO) OK
+a_lab      ler publico/read.txt                         PERMITIDO  (esperado PERMITIDO) OK
+a_lab      escrever publico/read.txt                    PERMITIDO  (esperado PERMITIDO) OK
+a_lab      criar arquivo em publico/                    PERMITIDO  (esperado PERMITIDO) OK
+Usuario B - GRUPO
+b_lab      ler privado/senha.txt                        NEGADO     (esperado NEGADO   ) OK
+b_lab      escrever privado/senha.txt                   NEGADO     (esperado NEGADO   ) OK
+b_lab      criar arquivo em privado/                    NEGADO     (esperado NEGADO   ) OK
+b_lab      ler equipe/relatorio.txt                     PERMITIDO  (esperado PERMITIDO) OK
+b_lab      escrever equipe/relatorio.txt                PERMITIDO  (esperado PERMITIDO) OK
+b_lab      criar arquivo em equipe/                     PERMITIDO  (esperado PERMITIDO) OK
+b_lab      executar equipe/run.sh                       PERMITIDO  (esperado PERMITIDO) OK
+b_lab      ler publico/read.txt                         PERMITIDO  (esperado PERMITIDO) OK
+b_lab      escrever publico/read.txt                    NEGADO     (esperado NEGADO   ) OK
+b_lab      criar arquivo em publico/                    NEGADO     (esperado NEGADO   ) OK
+Usuario C - OUTROS
+c_lab      ler privado/senha.txt                        NEGADO     (esperado NEGADO   ) OK
+c_lab      escrever privado/senha.txt                   NEGADO     (esperado NEGADO   ) OK
+c_lab      criar arquivo em privado/                    NEGADO     (esperado NEGADO   ) OK
+c_lab      ler equipe/relatorio.txt                     NEGADO     (esperado NEGADO   ) OK
+c_lab      escrever equipe/relatorio.txt                NEGADO     (esperado NEGADO   ) OK
+c_lab      criar arquivo em equipe/                     NEGADO     (esperado NEGADO   ) OK
+c_lab      executar equipe/run.sh                       NEGADO     (esperado NEGADO   ) OK
+c_lab      ler publico/read.txt                         PERMITIDO  (esperado PERMITIDO) OK
+c_lab      escrever publico/read.txt                    NEGADO     (esperado NEGADO   ) OK
+c_lab      criar arquivo em publico/                    NEGADO     (esperado NEGADO   ) OK
+
+=== Mensagem real de erro (c_lab lendo senha) ===
+cat: /tmp/lab_permissoes/privado/senha.txt: Permission denied
+
+=== Alterando permissao: chmod o+r privado/senha.txt (diretorio ainda 700) ===
+c_lab      ler senha (arquivo o+r, dir 700)             NEGADO     (esperado NEGADO   ) OK
+-> negado porque o diretorio pai nao concede 'x' (travessia) a outros.
+Log salvo em ../resultados/03_permissoes.txt
+Ambiente removido.
+
+##### 4. Concorrencia e Deadlock #####
+=== Condicao de corrida: domingo 13 dez 2026 07:22:07 -03 | CPUs: 2 ===
+modo=sem_sync  threads=4 esperado=4000000 obtido=2153688 perdidos=1846312 (46.16%) tempo=78.6 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2146457 perdidos=1853543 (46.34%) tempo=76.3 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2183120 perdidos=1816880 (45.42%) tempo=76.9 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2095928 perdidos=1904072 (47.60%) tempo=77.7 ms
+modo=sem_sync  threads=4 esperado=4000000 obtido=2136496 perdidos=1863504 (46.59%) tempo=77.1 ms
+
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1100.7 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1097.6 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1087.1 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1089.1 ms
+modo=mutex     threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=1103.0 ms
+
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2528.5 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2511.5 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2512.8 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2183.3 ms
+modo=semaforo  threads=4 esperado=4000000 obtido=4000000 perdidos=0 (0.00%) tempo=2117.1 ms
+
+=== Deadlock: domingo 13 dez 2026 07:22:25 -03 ===
+### deadlock ###
+Modo: deadlock | limite de tempo: 5 s
+[490.040] T1: obteve A (tentativa 1)
+[490.040] T2: obteve B (tentativa 1)
+[490.241] T2: aguardando A...
+[490.241] T1: aguardando B...
+>>> DEADLOCK DETECTADO: threads bloqueadas apos 5 s. Encerrando o processo.
+codigo de saida: 3 [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]
+
+### prevencao ###
+Modo: prevencao | limite de tempo: 5 s
+[495.084] T1: obteve A (tentativa 1)
+[495.284] T1: aguardando B...
+[495.284] T1: obteve B -> secao critica com A e B
+[495.385] T1: liberou ambos e terminou
+[495.385] T2: obteve A (tentativa 1)
+[495.586] T2: aguardando B...
+[495.586] T2: obteve B -> secao critica com A e B
+[495.687] T2: liberou ambos e terminou
+>>> Concluido sem deadlock.
+codigo de saida: 0 [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]
+
+### recuperacao ###
+Modo: recuperacao | limite de tempo: 5 s
+[495.730] T1: obteve A (tentativa 1)
+[495.730] T2: obteve B (tentativa 1)
+[495.930] T1: aguardando B...
+[495.931] T2: aguardando A...
+[496.431] T1: TIMEOUT em B -> libera A e recua
+[496.432] T2: obteve A -> secao critica com A e B
+[496.532] T2: liberou ambos e terminou
+[496.772] T1: obteve A (tentativa 2)
+[496.973] T1: aguardando B...
+[496.973] T1: obteve B -> secao critica com A e B
+[497.074] T1: liberou ambos e terminou
+>>> Concluido sem deadlock.
+codigo de saida: 0 [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]
+
+
+##### 5. Virtualizacao #####
+=== VM: domingo 13 dez 2026 07:22:32 -03 ===
+--- Sistema ---
+ Static hostname: lab-acso
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: b3b8aef4713149fdaf460e174a9efdb5
+         Boot ID: 9ed7fd2ef9f0406ab78e309200c00e67
+  Virtualization: qemu
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-48-generic
+    Architecture: x86-64
+ Hardware Vendor: QEMU
+  Hardware Model: Standard PC _i440FX + PIIX, 1996_
+Hardware Version: pc-i440fx-11.1
+Firmware Version: rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org
+   Firmware Date: Tue 2014-04-01
+    Firmware Age: 12y 8month 1w 5d
+
+--- Kernel ---
+7.0.0-48-generic
+
+--- Tipo de virtualizacao (systemd-detect-virt) ---
+qemu
+
+--- Flag 'hypervisor' na CPU ---
+hypervisor
+
+--- CPU (lscpu) ---
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              QEMU TCG CPU version 2.5+
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Virtualization:                          AMD-V
+
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           954Mi       317Mi       664Mi       4,9Mi        98Mi       637Mi
+Swap:          2,0Gi          0B       2,0Gi
+
+--- Swap ---
+NAME      TYPE SIZE USED PRIO
+/swap.img file   2G   0B   -1
+
+--- Discos ---
+NAME    SIZE TYPE MOUNTPOINT
+fd0       4K disk 
+loop0  50,1M loop /snap/snapd/27710
+loop1  66,8M loop /snap/core24/1643
+loop2   1,5M loop /snap/hwctl/146
+loop3   1,5M loop /snap/hwctl/123
+sr0    1024M rom  
+vda      40G disk 
+├─vda1    1M part 
+└─vda2   40G part /
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        40G  5,9G   32G  16% /
+
+--- DMI (fabricante/produto informado pelo hipervisor) ---
+QEMU
+Standard PC (i440FX + PIIX, 1996)
+
+--- Log do kernel desde o boot (journalctl -k -b) ---
+dez 12 12:21:02 lab-acso kernel: DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+dez 12 12:21:02 lab-acso kernel: smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+dez 12 12:21:02 lab-acso kernel: ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+dez 12 12:21:02 lab-acso kernel: scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+dez 12 12:21:02 lab-acso systemd[1]: Detected virtualization qemu.
+Log salvo em ../resultados/05_vm.txt
+
+##### Versoes das ferramentas #####
+=== Versoes das ferramentas: domingo 13 dez 2026 07:22:34 -03 ===
+SO: Ubuntu 26.04.1 LTS
+Kernel: 7.0.0-48-generic
+GCC: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Padrao C: #define __STDC_VERSION__ 202311L
+glibc: ldd (Ubuntu GLIBC 2.43-2ubuntu2.8) 2.43
+Make: GNU Make 4.4.1
+Bash: GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)
+Python: Python 3.14.4
+matplotlib: 3.10.7+dfsg1
+Java: openjdk version "25.0.5.1" 2026-11-17
+RARS: 1.6 (sha256 780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24)
+procps: ps from procps-ng 4.0.4
+util-linux: lscpu from util-linux 2.41.3
+Git: git version 2.53.0
+
+Concluido. Resultados em resultados/
