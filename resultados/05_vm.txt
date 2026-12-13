@@ -1,0 +1,70 @@
+=== VM: domingo 13 dez 2026 06:15:02 -03 ===
+--- Sistema ---
+ Static hostname: lab-acso
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: b3b8aef4713149fdaf460e174a9efdb5
+         Boot ID: 9ed7fd2ef9f0406ab78e309200c00e67
+  Virtualization: qemu
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-48-generic
+    Architecture: x86-64
+ Hardware Vendor: QEMU
+  Hardware Model: Standard PC _i440FX + PIIX, 1996_
+Hardware Version: pc-i440fx-11.1
+Firmware Version: rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org
+   Firmware Date: Tue 2014-04-01
+    Firmware Age: 12y 8month 1w 5d
+
+--- Kernel ---
+7.0.0-48-generic
+
+--- Tipo de virtualizacao (systemd-detect-virt) ---
+qemu
+
+--- Flag 'hypervisor' na CPU ---
+hypervisor
+
+--- CPU (lscpu) ---
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              QEMU TCG CPU version 2.5+
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Virtualization:                          AMD-V
+
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           954Mi       387Mi       172Mi       4,9Mi       557Mi       567Mi
+Swap:          2,0Gi        12Ki       2,0Gi
+
+--- Swap ---
+NAME      TYPE SIZE USED PRIO
+/swap.img file   2G  12K   -1
+
+--- Discos ---
+NAME    SIZE TYPE MOUNTPOINT
+fd0       4K disk 
+loop0  50,1M loop /snap/snapd/27710
+loop1  66,8M loop /snap/core24/1643
+loop2   1,5M loop /snap/hwctl/146
+loop3   1,5M loop /snap/hwctl/123
+sr0    1024M rom  
+vda      40G disk 
+├─vda1    1M part 
+└─vda2   40G part /
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        40G  5,9G   32G  16% /
+
+--- DMI (fabricante/produto informado pelo hipervisor) ---
+QEMU
+Standard PC (i440FX + PIIX, 1996)
+
+--- Log do kernel desde o boot (journalctl -k -b) ---
+dez 12 12:21:02 lab-acso kernel: DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+dez 12 12:21:02 lab-acso kernel: smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+dez 12 12:21:02 lab-acso kernel: ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+dez 12 12:21:02 lab-acso kernel: scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+dez 12 12:21:02 lab-acso systemd[1]: Detected virtualization qemu.
