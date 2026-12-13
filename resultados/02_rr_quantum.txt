@@ -1,0 +1,6 @@
+Round Robin (q=1)        espera media  13.00 | retorno medio  18.60
+Round Robin (q=2)        espera media  13.00 | retorno medio  18.60
+Round Robin (q=3)        espera media  14.60 | retorno medio  20.20
+Round Robin (q=4)        espera media  13.00 | retorno medio  18.60
+Round Robin (q=5)        espera media  12.60 | retorno medio  18.20
+Round Robin (q=9)        espera media  11.40 | retorno medio  17.00

@@ -1,0 +1,39 @@
+
+=== FCFS ===
+|       P1       |   P2   |        P3        |    P4    | P5 |
+0                8       12                 21         26   28
+Proc   Cheg   Dur  Term  Retorno  Espera
+P1        0     8     8        8       0
+P2        1     4    12       11       7
+P3        2     9    21       19      10
+P4        3     5    26       23      18
+P5        4     2    28       24      22
+Espera media = 11.40 | Retorno medio = 17.00
+
+=== SJF nao preemptivo ===
+|       P1       | P5 |   P2   |    P4    |        P3        |
+0                8   10       14         19                 28
+Proc   Cheg   Dur  Term  Retorno  Espera
+P1        0     8     8        8       0
+P2        1     4    14       13       9
+P3        2     9    28       26      17
+P4        3     5    19       16      11
+P5        4     2    10        6       4
+Espera media = 8.20 | Retorno medio = 13.80
+
+=== Round Robin (q=3) ===
+|  P1  |  P2  |  P3  |  P4  |  P1  | P5 | P2 |  P3  | P4 | P1 |  P3  |
+0      3      6      9     12     15   17   18     21   23   25     28
+Proc   Cheg   Dur  Term  Retorno  Espera
+P1        0     8    25       25      17
+P2        1     4    18       17      13
+P3        2     9    28       26      17
+P4        3     5    23       20      15
+P5        4     2    17       13      11
+Espera media = 14.60 | Retorno medio = 20.20
+
+=== Comparacao ===
+FCFS                     espera media  11.40 | retorno medio  17.00
+SJF nao preemptivo       espera media   8.20 | retorno medio  13.80
+Round Robin (q=3)        espera media  14.60 | retorno medio  20.20
+Diagrama salvo em resultados/02_gantt.png
