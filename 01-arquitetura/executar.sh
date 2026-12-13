@@ -11,6 +11,7 @@ mkdir -p ferramentas "$OUT"
 
 command -v java >/dev/null || { echo "Instale o Java: sudo apt install default-jre-headless"; exit 1; }
 [ -f "$RARS_JAR" ] || curl -L -o "$RARS_JAR" "$RARS_URL"
+echo "780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24  ferramentas/rars1_6.jar" | sha256sum -c - || exit 1
 
 {
 	echo "=== Ambiente ==="

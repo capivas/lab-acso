@@ -38,6 +38,9 @@ etapa "3b. Memoria: carga de 900MB (usa swap)"
 bash 03-memoria-arquivos/monitorar_memoria.sh 900 && rnm 03b_
 
 etapa "3c. Memoria: 1200MB sem swap (OOM killer)"
+f_swapon() { sudo swapon -a; }
+trap f_swapon EXIT
+trap 'exit 130' INT TERM
 sudo swapoff -a
 (
 	echo "=== Teste OOM (sem swap): $(date) ==="
@@ -47,6 +50,7 @@ sudo swapoff -a
 ) > "$R/03c_oom.txt" 2>&1
 sudo dmesg | grep -iE "out of memory|oom-kill" | tail -2 >> "$R/03c_oom.txt"
 sudo swapon -a
+trap - EXIT INT TERM
 cat "$R/03c_oom.txt"
 
 etapa "3d. Permissoes"
