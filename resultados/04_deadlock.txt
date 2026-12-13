@@ -1,39 +1,45 @@
-=== Deadlock: sábado 12 dez 2026 13:17:57 -03 ===
+=== Deadlock: domingo 13 dez 2026 09:56:59 -03 ===
 ### deadlock ###
 Modo: deadlock | limite de tempo: 5 s
-[421.474] T1: obteve A (tentativa 1)
-[421.475] T2: obteve B (tentativa 1)
-[421.675] T1: aguardando B...
-[421.676] T2: aguardando A...
->>> DEADLOCK DETECTADO: threads bloqueadas apos 5 s. Encerrando o processo.
-codigo de saida: 3 [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]
+[235.970] T1: obteve A (tentativa 1)
+[235.970] T2: obteve B (tentativa 1)
+[236.172] T2: aguardando A...
+[236.172] T1: aguardando B...
+>>> TEMPO LIMITE ESGOTADO: threads nao terminaram em 5 segundos (provavel deadlock). Encerrando o processo.
+codigo de saida: 3 [0 = ok, 3 = tempo limite esgotado (provavel deadlock), 124 = morto pelo timeout]
 
 ### prevencao ###
 Modo: prevencao | limite de tempo: 5 s
-[426.638] T1: obteve A (tentativa 1)
-[426.844] T1: aguardando B...
-[426.846] T1: obteve B -> secao critica com A e B
-[426.947] T1: liberou ambos e terminou
-[426.948] T2: obteve A (tentativa 1)
-[427.151] T2: aguardando B...
-[427.153] T2: obteve B -> secao critica com A e B
-[427.255] T2: liberou ambos e terminou
+[241.022] T1: obteve A (tentativa 1)
+[241.224] T1: aguardando B...
+[241.224] T1: obteve B -> secao critica com A e B
+[241.325] T1: liberou ambos e terminou
+[241.325] T2: obteve A (tentativa 1)
+[241.526] T2: aguardando B...
+[241.526] T2: obteve B -> secao critica com A e B
+[241.628] T2: liberou ambos e terminou
 >>> Concluido sem deadlock.
-codigo de saida: 0 [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]
+codigo de saida: 0 [0 = ok, 3 = tempo limite esgotado (provavel deadlock), 124 = morto pelo timeout]
 
 ### recuperacao ###
 Modo: recuperacao | limite de tempo: 5 s
-[427.303] T1: obteve A (tentativa 1)
-[427.303] T2: obteve B (tentativa 1)
-[427.505] T1: aguardando B...
-[427.506] T2: aguardando A...
-[428.007] T2: TIMEOUT em A -> libera B e recua
-[428.007] T1: obteve B -> secao critica com A e B
-[428.108] T1: liberou ambos e terminou
-[428.296] T2: obteve B (tentativa 2)
-[428.497] T2: aguardando A...
-[428.497] T2: obteve A -> secao critica com A e B
-[428.598] T2: liberou ambos e terminou
+[241.672] T1: obteve A (tentativa 1)
+[241.673] T2: obteve B (tentativa 1)
+[241.874] T1: aguardando B...
+[241.874] T2: aguardando A...
+[242.375] T2: TIMEOUT em A -> libera B e recua
+[242.375] T1: TIMEOUT em B -> libera A e recua
+[242.536] T1: obteve A (tentativa 2)
+[242.715] T2: obteve B (tentativa 2)
+[242.736] T1: aguardando B...
+[242.916] T2: aguardando A...
+[243.237] T1: TIMEOUT em B -> libera A e recua
+[243.238] T2: obteve A -> secao critica com A e B
+[243.339] T2: liberou ambos e terminou
+[243.690] T1: obteve A (tentativa 3)
+[243.891] T1: aguardando B...
+[243.891] T1: obteve B -> secao critica com A e B
+[243.991] T1: liberou ambos e terminou
 >>> Concluido sem deadlock.
-codigo de saida: 0 [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]
+codigo de saida: 0 [0 = ok, 3 = tempo limite esgotado (provavel deadlock), 124 = morto pelo timeout]
 

@@ -19,7 +19,7 @@ make -s -C .. bin/contador bin/deadlock
 	for modo in deadlock prevencao recuperacao; do
 		echo "### $modo ###"
 		timeout 10 ../bin/deadlock "$modo" 5
-		echo "codigo de saida: $? [0 = ok, 3 = deadlock detectado, 124 = morto pelo timeout]"
+		echo "codigo de saida: $? [0 = ok, 3 = tempo limite esgotado (provavel deadlock), 124 = morto pelo timeout]"
 		echo
 	done
 } | tee "$R/04_deadlock.txt"

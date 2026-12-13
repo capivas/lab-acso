@@ -26,7 +26,7 @@ static void log_t(const char *who, const char *msg) {
 
 static struct timespec prazo_ms(long ms) {
 	struct timespec t;
-	clock_gettime(CLOCK_REALTIME, &t);
+	clock_gettime(CLOCK_MONOTONIC, &t);
 	t.tv_sec += ms / 1000;
 	t.tv_nsec += (ms % 1000) * 1000000L;
 
@@ -41,6 +41,8 @@ static struct timespec prazo_ms(long ms) {
 static void *work(void *p) {
 	Arg *a = p;
 	char m[128];
+	unsigned seed = (unsigned)time(NULL) ^ (unsigned)pthread_self();
+
 	for (int tentativa = 1; ; tentativa++) {
 		pthread_mutex_lock(a->r1);
 		snprintf(m, sizeof m, "obteve %s (tentativa %d)", a->n1, tentativa);
@@ -51,11 +53,11 @@ static void *work(void *p) {
 
 		if (modo == RECUPERACAO) {
 			struct timespec pz = prazo_ms(500);
-			if (pthread_mutex_timedlock(a->r2, &pz) == ETIMEDOUT) {
+			if (pthread_mutex_clocklock(a->r2, CLOCK_MONOTONIC, &pz) == ETIMEDOUT) {
 				snprintf(m, sizeof m, "TIMEOUT em %s -> libera %s e recua", a->n2, a->n1);
 				log_t(a->nome, m);
 				pthread_mutex_unlock(a->r1);
-				usleep(100000 + rand() % 400000);
+				usleep(100000 + rand_r(&seed) % 400000);
 				continue;
 			}
 		} else {
@@ -87,7 +89,6 @@ int main(int argc, char **argv) {
 	}
 
 	int limite = argc > 2 ? atoi(argv[2]) : 3;
-	srand(time(NULL));
 
 	Arg t1 = { "T1", &A, &B, "A", "B" };
 	Arg t2 = (modo == PREVENCAO) ? (Arg){ "T2", &A, &B, "A", "B" } : (Arg){ "T2", &B, &A, "B", "A" };
@@ -98,14 +99,14 @@ int main(int argc, char **argv) {
 	pthread_create(&h2, NULL, work, &t2);
 
 	struct timespec fim;
-	clock_gettime(CLOCK_REALTIME, &fim);
+	clock_gettime(CLOCK_MONOTONIC, &fim);
 	fim.tv_sec += limite;
 
-	int r1 = pthread_timedjoin_np(h1, NULL, &fim);
-	int r2 = pthread_timedjoin_np(h2, NULL, &fim);
+	int r1 = pthread_clockjoin_np(h1, NULL, CLOCK_MONOTONIC, &fim);
+	int r2 = pthread_clockjoin_np(h2, NULL, CLOCK_MONOTONIC, &fim);
 
 	if (r1 == ETIMEDOUT || r2 == ETIMEDOUT) {
-		printf(">>> DEADLOCK DETECTADO: threads bloqueadas apos %d s. Encerrando o processo.\n", limite);
+		printf(">>> TEMPO LIMITE ESGOTADO: threads nao terminaram em %d segundos (provavel deadlock). Encerrando o processo.\n", limite);
 		return 3;
 	}
 

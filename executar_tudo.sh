@@ -45,6 +45,10 @@ sudo swapoff -a
 (
 	echo "=== Teste OOM (sem swap): $(date) ==="
 	free -m
+	echo "vm.overcommit_memory=$(cat /proc/sys/vm/overcommit_memory) | vm.overcommit_ratio=$(cat /proc/sys/vm/overcommit_ratio)"
+	grep -E "^(MemTotal|CommitLimit|Committed_AS):" /proc/meminfo
+	echo "THP: $(cat /sys/kernel/mm/transparent_hugepage/enabled 2>/dev/null || echo indisponivel)"
+	echo "MGLRU (lru_gen): $(cat /sys/kernel/mm/lru_gen/enabled 2>/dev/null || echo indisponivel)"
 	./bin/carga_memoria 1200 100 5
 	echo "codigo de saida: $?"
 ) > "$R/03c_oom.txt" 2>&1

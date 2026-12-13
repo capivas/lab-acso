@@ -23,7 +23,7 @@ fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
 a1.plot(t, mb("free"), label="RAM livre (free)")
 a1.plot(t, mb("cache"), label="cache")
 a1.plot(t, mb("swpd"), label="swap usada (swpd)")
-a1.set_ylabel("MB")
+a1.set_ylabel("MiB")
 a1.legend()
 a1.grid(alpha=.3)
 
