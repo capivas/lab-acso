@@ -1,0 +1,9 @@
+PID=4219 | tamanho da pagina=4096 bytes | alvo=363 MB
+[inicio] page faults: menores=117 maiores=0 | RSS max=1 MB
+alocados 100 MB
+alocados 200 MB
+alocados 300 MB
+alocados 400 MB
+[apos alocar] page faults: menores=102518 maiores=0 | RSS max=401 MB
+mantendo memoria por 10 s...
+[apos liberar] page faults: menores=102518 maiores=0 | RSS max=401 MB

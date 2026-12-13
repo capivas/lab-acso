@@ -1,0 +1,74 @@
+=== Memoria: domingo 13 dez 2026 01:56:51 -03 | PAGESIZE=4096 bytes | carga=363 MB ===
+=== SWAP configurada ===
+NAME      TYPE SIZE  USED PRIO
+/swap.img file   2G 12,7M   -1
+vm.swappiness=60
+
+--- ANTES (01:56:51) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         351         347           4         410         603
+Swap:           2047          12        2035
+
+MemTotal:         977844 kB
+MemFree:          355564 kB
+MemAvailable:     617756 kB
+Cached:           367480 kB
+SwapTotal:       2097148 kB
+SwapFree:        2084096 kB
+PageTables:         4168 kB
+CommitLimit:     2586068 kB
+Committed_AS:     664852 kB
+VmallocTotal:   13743895347199 kB
+
+      1461781 K paged in
+       754068 K paged out
+        20931 pages swapped in
+        27660 pages swapped out
+
+--- DURANTE (01:56:58) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         723          68           4         316         231
+Swap:           2047          20        2027
+
+MemTotal:         977844 kB
+MemFree:           70096 kB
+MemAvailable:     237016 kB
+Cached:           280936 kB
+SwapTotal:       2097148 kB
+SwapFree:        2076008 kB
+PageTables:         5160 kB
+CommitLimit:     2586068 kB
+Committed_AS:    1077256 kB
+VmallocTotal:   13743895347199 kB
+
+      1465017 K paged in
+       761740 K paged out
+        20931 pages swapped in
+        29539 pages swapped out
+
+--- Mapa de memoria do processo de carga (pmap) ---
+00007ffc70d2d000     132      16      16 rw---   [ stack ]
+ffffffffff600000       4       0       0 --x--   [ anon ]
+---------------- ------- ------- ------- 
+total kB          412388  411680  409716
+--- DEPOIS (01:57:10) ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         336         455           4         317         618
+Swap:           2047          20        2027
+
+MemTotal:         977844 kB
+MemFree:          466236 kB
+MemAvailable:     633356 kB
+Cached:           281000 kB
+SwapTotal:       2097148 kB
+SwapFree:        2076008 kB
+PageTables:         4256 kB
+CommitLimit:     2586068 kB
+Committed_AS:     665568 kB
+VmallocTotal:   13743895347199 kB
+
+      1465189 K paged in
+       761772 K paged out
+        20932 pages swapped in
+        29539 pages swapped out
+

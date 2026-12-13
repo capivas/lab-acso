@@ -1,0 +1,15 @@
+=== Teste OOM (sem swap): domingo 13 dez 2026 02:13:58 -03 ===
+               total        used        free      shared  buff/cache   available
+Mem:             954         312         658           4         119         642
+Swap:              0           0           0
+PID=4606 | tamanho da pagina=4096 bytes | alvo=1200 MB
+[inicio] page faults: menores=94 maiores=0 | RSS max=2 MB
+alocados 100 MB
+alocados 200 MB
+alocados 300 MB
+alocados 400 MB
+alocados 500 MB
+alocados 600 MB
+codigo de saida: 137
+[49990.636227] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-1.scope,task=carga_memoria,pid=4606,uid=1000
+[49990.637411] Out of memory: Killed process 4606 (carga_memoria) total-vm:719596kB, anon-rss:712344kB, file-rss:1960kB, shmem-rss:0kB, UID:1000 pgtables:1448kB oom_score_adj:0
