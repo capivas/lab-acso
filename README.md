@@ -77,7 +77,7 @@ Os programas em C são compilados com `make` (saída em `bin/`).
 04-concorrencia/     contador.c, deadlock.c, executar.sh
 05-virtualizacao/    info_vm.sh, iniciar-vm.ps1
 resultados/          logs, CSVs e gráficos gerados
-relatorio/           relatório em PDF e figuras
+relatorio/           relatório em PDF
 Makefile             compilação dos programas C
 executar_tudo.sh     reprodução completa
 versoes.sh           registro das versões do SO e ferramentas
