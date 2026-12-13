@@ -59,5 +59,8 @@ bash 04-concorrencia/executar.sh
 etapa "5. Virtualizacao"
 sudo bash 05-virtualizacao/info_vm.sh
 
+etapa "Versoes das ferramentas"
+bash versoes.sh
+
 echo
 echo "Concluido. Resultados em $R/"

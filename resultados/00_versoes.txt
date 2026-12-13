@@ -1,0 +1,15 @@
+=== Versoes das ferramentas: domingo 13 dez 2026 07:17:50 -03 ===
+SO: Ubuntu 26.04.1 LTS
+Kernel: 7.0.0-48-generic
+GCC: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Padrao C: #define __STDC_VERSION__ 202311L
+glibc: ldd (Ubuntu GLIBC 2.43-2ubuntu2.8) 2.43
+Make: GNU Make 4.4.1
+Bash: GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)
+Python: Python 3.14.4
+matplotlib: 3.10.7+dfsg1
+Java: openjdk version "25.0.5.1" 2026-11-17
+RARS: 1.6 (sha256 780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24)
+procps: ps from procps-ng 4.0.4
+util-linux: lscpu from util-linux 2.41.3
+Git: git version 2.53.0
