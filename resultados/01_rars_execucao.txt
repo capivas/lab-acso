@@ -1,0 +1,24 @@
+=== Ambiente ===
+domingo 13 dez 2026 05:05:38 -03
+x86_64
+openjdk version "25.0.5.1" 2026-11-17
+RARS 1.6 sha256: 780f730eb457b1ba609e968accc2c8b77d8f92c3d9dbf30cc7fdb3cfb14e8c24
+
+=== Execucao (saida do programa, registradores e memoria) ===
+dez. 13, 2026 5:05:41 DA MANHÃ java.util.prefs.FileSystemPreferences setupUserRoot
+INFO: Created user preferences directory.
+150
+
+Program terminated by calling exit
+
+42
+t0	0x10010014
+t1	0x00000000
+t2	0x00000096
+t3	0x00000032
+t4	0x10010000
+t5	0x0000001e
+t6	0x10010014
+a0	0x0000000a
+Mem[0x10010000]	0x0000000a	0x00000014	0x0000001e	0x00000028	
+Mem[0x10010010]	0x00000032	0x00000096	0x00000000	
