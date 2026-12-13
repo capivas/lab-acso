@@ -1,0 +1,74 @@
+=== Permissoes: domingo 13 dez 2026 04:22:49 -03 ===
+umask atual: 0022
+uid=1001(a_lab) gid=1002(a_lab) groups=1002(a_lab),1001(projeto_lab)
+uid=1002(b_lab) gid=1003(b_lab) groups=1003(b_lab),1001(projeto_lab)
+uid=1003(c_lab) gid=1004(c_lab) groups=1004(c_lab)
+
+/tmp/lab_permissoes:
+total 0
+drwxrwx--- 2 a_lab projeto_lab 80 Dec 13 04:22 equipe
+drwx------ 2 a_lab projeto_lab 60 Dec 13 04:22 privado
+drwxr-xr-x 2 a_lab projeto_lab 60 Dec 13 04:22 publico
+
+/tmp/lab_permissoes/equipe:
+total 8
+-rw-rw---- 1 a_lab projeto_lab 20 Dec 13 04:22 relatorio.txt
+-rwxr-x--- 1 a_lab projeto_lab 50 Dec 13 04:22 run.sh
+
+/tmp/lab_permissoes/privado:
+total 4
+-rw------- 1 a_lab projeto_lab 15 Dec 13 04:22 senha.txt
+
+/tmp/lab_permissoes/publico:
+total 4
+-rw-r--r-- 1 a_lab projeto_lab 17 Dec 13 04:22 read.txt
+
+-rw-rw---- 660 a_lab:projeto_lab /tmp/lab_permissoes/equipe/relatorio.txt
+-rwxr-x--- 750 a_lab:projeto_lab /tmp/lab_permissoes/equipe/run.sh
+-rw------- 600 a_lab:projeto_lab /tmp/lab_permissoes/privado/senha.txt
+-rw-r--r-- 644 a_lab:projeto_lab /tmp/lab_permissoes/publico/read.txt
+drwxrwx--- 770 a_lab:projeto_lab /tmp/lab_permissoes/equipe
+drwx------ 700 a_lab:projeto_lab /tmp/lab_permissoes/privado
+drwxr-xr-x 755 a_lab:projeto_lab /tmp/lab_permissoes/publico
+
+USUARIO    TESTE                                        RESULTADO 
+Usuario A - OWNER
+a_lab      ler privado/senha.txt                        PERMITIDO  (esperado PERMITIDO) OK
+a_lab      escrever privado/senha.txt                   PERMITIDO  (esperado PERMITIDO) OK
+a_lab      criar arquivo em privado/                    PERMITIDO  (esperado PERMITIDO) OK
+a_lab      ler equipe/relatorio.txt                     PERMITIDO  (esperado PERMITIDO) OK
+a_lab      escrever equipe/relatorio.txt                PERMITIDO  (esperado PERMITIDO) OK
+a_lab      criar arquivo em equipe/                     PERMITIDO  (esperado PERMITIDO) OK
+a_lab      executar equipe/run.sh                       PERMITIDO  (esperado PERMITIDO) OK
+a_lab      ler publico/read.txt                         PERMITIDO  (esperado PERMITIDO) OK
+a_lab      escrever publico/read.txt                    PERMITIDO  (esperado PERMITIDO) OK
+a_lab      criar arquivo em publico/                    PERMITIDO  (esperado PERMITIDO) OK
+Usuario B - GRUPO
+b_lab      ler privado/senha.txt                        NEGADO     (esperado NEGADO   ) OK
+b_lab      escrever privado/senha.txt                   NEGADO     (esperado NEGADO   ) OK
+b_lab      criar arquivo em privado/                    NEGADO     (esperado NEGADO   ) OK
+b_lab      ler equipe/relatorio.txt                     PERMITIDO  (esperado PERMITIDO) OK
+b_lab      escrever equipe/relatorio.txt                PERMITIDO  (esperado PERMITIDO) OK
+b_lab      criar arquivo em equipe/                     PERMITIDO  (esperado PERMITIDO) OK
+b_lab      executar equipe/run.sh                       PERMITIDO  (esperado PERMITIDO) OK
+b_lab      ler publico/read.txt                         PERMITIDO  (esperado PERMITIDO) OK
+b_lab      escrever publico/read.txt                    NEGADO     (esperado NEGADO   ) OK
+b_lab      criar arquivo em publico/                    NEGADO     (esperado NEGADO   ) OK
+Usuario C - OUTROS
+c_lab      ler privado/senha.txt                        NEGADO     (esperado NEGADO   ) OK
+c_lab      escrever privado/senha.txt                   NEGADO     (esperado NEGADO   ) OK
+c_lab      criar arquivo em privado/                    NEGADO     (esperado NEGADO   ) OK
+c_lab      ler equipe/relatorio.txt                     NEGADO     (esperado NEGADO   ) OK
+c_lab      escrever equipe/relatorio.txt                NEGADO     (esperado NEGADO   ) OK
+c_lab      criar arquivo em equipe/                     NEGADO     (esperado NEGADO   ) OK
+c_lab      executar equipe/run.sh                       NEGADO     (esperado NEGADO   ) OK
+c_lab      ler publico/read.txt                         PERMITIDO  (esperado PERMITIDO) OK
+c_lab      escrever publico/read.txt                    NEGADO     (esperado NEGADO   ) OK
+c_lab      criar arquivo em publico/                    NEGADO     (esperado NEGADO   ) OK
+
+=== Mensagem real de erro (c_lab lendo senha) ===
+cat: /tmp/lab_permissoes/privado/senha.txt: Permission denied
+
+=== Alterando permissao: chmod o+r privado/senha.txt (diretorio ainda 700) ===
+c_lab      ler senha (arquivo o+r, dir 700)             NEGADO     (esperado NEGADO   ) OK
+-> negado porque o diretorio pai nao concede 'x' (travessia) a outros.
